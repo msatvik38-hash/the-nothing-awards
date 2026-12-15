@@ -4,7 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffef00">
 <title>World Championship of Nothing™</title>
-<meta name="description" content="Compete globally to achieve absolutely nothing. No skills. No effort. No point."><meta property="og:title" content="World Championship of Nothing™"><meta property="og:description" content="I achieved absolutely nothing. Can you beat my score?"><meta property="og:type" content="website"><meta property="og:url" content="https://msatvik38-hash.github.io/the-nothing-awards/world-championship-of-nothing/">
+<meta name="description" content="Compete globally to achieve absolutely nothing. No skills. No effort. No point.">
+<meta property="og:title" content="World Championship of Nothing™">
+<meta property="og:description" content="I achieved absolutely nothing. Can you beat my score?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://msatvik38-hash.github.io/the-nothing-awards/world-championship-of-nothing/">
 <style>
 :root{--yellow:#ffef00;--pink:#ff4fa3;--blue:#3b4dff;--ink:#171717;--paper:#fffdf4}
 *{box-sizing:border-box}body{margin:0;background:var(--yellow);color:var(--ink);font-family:Impact,'Arial Black',system-ui,sans-serif}
@@ -17,15 +21,19 @@ h1{font-size:clamp(52px,11vw,120px);line-height:.83;letter-spacing:-5px;margin:2
 .panel{background:var(--paper);border:5px solid var(--ink);box-shadow:9px 9px 0 var(--ink);padding:24px}
 h2{font-size:30px;margin:0 0 16px}
 .big{font-size:clamp(60px,12vw,110px);line-height:1;text-align:center;color:var(--blue);text-shadow:4px 4px 0 var(--pink);margin:16px 0}
-button{font:900 18px Arial,sans-serif;border:4px solid var(--ink);background:var(--pink);padding:15px 20px;box-shadow:5px 5px 0 var(--ink);cursor:pointer}
+button{font:900 16px Arial,sans-serif;border:4px solid var(--ink);background:var(--pink);padding:13px 16px;box-shadow:5px 5px 0 var(--ink);cursor:pointer}
 button:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
-button:focus-visible,input:focus-visible{outline:4px dashed var(--blue);outline-offset:4px}
-input{width:100%;padding:14px;border:3px solid var(--ink);font:700 16px Arial,sans-serif;margin:8px 0 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px dashed var(--blue);outline-offset:4px}
+input,textarea{width:100%;padding:13px;border:3px solid var(--ink);font:700 15px Arial,sans-serif;margin:8px 0 14px}
+textarea{min-height:85px;resize:vertical}
 label{font:900 12px Arial,sans-serif;letter-spacing:1px}
 .note{font:12px Arial,sans-serif;color:#555;margin-top:12px}
 table{width:100%;border-collapse:collapse;font:700 14px Arial,sans-serif}td{padding:11px 4px;border-bottom:2px dashed #aaa}td:last-child{text-align:right;font-weight:900}
 .notice{background:var(--blue);color:white;padding:14px;font:900 13px Arial,sans-serif;margin-top:22px;transform:rotate(1deg)}
 footer{font:900 11px Arial,sans-serif;text-align:center;padding:24px;border-top:4px solid var(--ink)}
+.comment{border-top:2px dashed #aaa;padding:12px 0;font:14px Arial,sans-serif}
+.comment strong{font-weight:900}.comment p{margin:7px 0}.like{font-size:12px;padding:7px 10px;box-shadow:3px 3px 0 var(--ink)}
+.status{font:12px Arial,sans-serif;min-height:18px;margin:8px 0;color:#333}
 @media(max-width:720px){.grid{grid-template-columns:1fr}header{font-size:11px}main{padding-top:30px}.panel{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -42,53 +50,167 @@ footer{font:900 11px Arial,sans-serif;text-align:center;padding:24px;border-top:
 <div class="big" id="score">0</div>
 <p style="font:900 13px Arial,sans-serif;text-align:center">POINTS EARNED BY DOING NOTHING</p>
 <button id="nothingBtn" style="width:100%">I DID NOTHING</button>
-<p class="note" id="feedback" aria-live="polite">Your effort has been noticed. Unfortunately.</p><button id="shareBtn" style="width:100%;margin-top:14px;background:var(--blue);color:white">SHARE MY NOTHING SCORE ↗</button><p class="note" id="shareStatus" aria-live="polite">Challenge your friends to do even less.</p>
+<p class="note" id="feedback" aria-live="polite">Your effort has been noticed. Unfortunately.</p>
+<button id="shareBtn" style="width:100%;margin-top:14px;background:var(--blue);color:white">SHARE MY NOTHING SCORE ↗</button>
+<p class="note" id="shareStatus" aria-live="polite">Challenge your friends to do even less.</p>
 <div class="notice">WARNING: PARTICIPATION MAY RESULT IN ABSOLUTELY NO BENEFITS.</div>
 </section>
 <section class="panel">
 <h2>ENTER THE NON-COMPETITION</h2>
-<label for="player">YOUR NAME (OPTIONAL)</label>
+<label for="player">YOUR NAME</label>
 <input id="player" maxlength="24" placeholder="e.g. Professional Couch Unit">
-<button id="enterBtn" style="width:100%">REGISTER MY INACTION</button>
-<p class="note" id="result" aria-live="polite">Registration fee: 0. Prize: also 0.</p>
-<h2 style="margin-top:25px">GLOBAL LEADERBOARD*</h2>
-<table><tbody id="board">
-<tr><td>1. The Empty Chair</td><td>∞</td></tr>
-<tr><td>2. A Sleeping Potato</td><td>0</td></tr>
-<tr><td>3. You, probably</td><td>0</td></tr>
-</tbody></table>
-<p class="note">*This leaderboard is fictional and only lives in this browser. There is no global competition. Obviously.</p>
+<button id="enterBtn" style="width:100%">REGISTER / UPDATE MY SCORE</button>
+<p class="status" id="result" aria-live="polite">Connecting you to the global void…</p>
+<h2 style="margin-top:25px">GLOBAL LEADERBOARD</h2>
+<table><tbody id="board"><tr><td colspan="2">Loading the world's least impressive people…</td></tr></tbody></table>
+<p class="note">Sorted by nothing points. Higher scores mean you did more nothing.</p>
 </section>
 </div>
+<section class="panel" style="margin-top:28px">
+<h2>PUBLIC WALL OF NOTHING</h2>
+<label for="commentInput">LEAVE A COMPLETELY UNNECESSARY COMMENT (280 CHARACTERS MAX)</label>
+<textarea id="commentInput" maxlength="280" placeholder="I have nothing to report."></textarea>
+<button id="postComment">POST MY NOTHING</button>
+<p class="status" id="commentStatus" aria-live="polite"></p>
+<div id="comments"><p class="note">Loading public comments…</p></div>
+</section>
 <p style="font:900 22px Arial,sans-serif;text-align:center;margin:42px 0 0">NO WINNERS. NO LOSERS. NO PARTICIPANTS DOING ANYTHING.</p>
 </main>
 <footer>WORLD CHAMPIONSHIP OF NOTHING™ · A COMPLETELY UNNECESSARY EVENT · 2026</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let score=0;
-const scoreEl=document.getElementById('score');
-const feedback=document.getElementById('feedback');\nconst shareStatus=document.getElementById('shareStatus');
-const lines=['Impressive. Nothing happened.','A historic lack of progress.','Your couch is proud.','The judges felt nothing.','You are not moving up in the world.'];
-document.getElementById('nothingBtn').addEventListener('click',()=>{
- score++; scoreEl.textContent=score;
- feedback.textContent=lines[Math.floor(Math.random()*lines.length)];
-});
-document.getElementById('shareBtn').addEventListener('click',async()=>{
- const name=document.getElementById('player').value.trim()||'A professional nothing-doer';
- const url=new URL(location.href); url.searchParams.set('score',score); url.searchParams.set('player',name);
- const shareData={title:'World Championship of Nothing™',text:'I scored '+score+' nothing points. Think you can do less? Join the World Championship of Nothing!',url:url.toString()};
- try { if(navigator.share){await navigator.share(shareData);shareStatus.textContent='Your lack of achievement has been broadcast.';} else {await navigator.clipboard.writeText(shareData.text+' '+shareData.url);shareStatus.textContent='Challenge link copied. Go spread the nothing.';} }
- catch(e){ if(e.name!=='AbortError'){try{await navigator.clipboard.writeText(shareData.text+' '+shareData.url);shareStatus.textContent='Challenge link copied.';}catch(_){shareStatus.textContent='Copy this page URL to challenge a friend.';}} }
-});
-document.getElementById('enterBtn').addEventListener('click',()=>{
- const field=document.getElementById('player');
- const name=field.value.trim()||'Anonymous Nothing';
- const board=document.getElementById('board');
- const row=document.createElement('tr');
- const who=document.createElement('td'); who.textContent=(board.children.length+1)+'. '+name;
- const points=document.createElement('td'); points.textContent=score;
- row.append(who,points); board.append(row);
- document.getElementById('result').textContent='You are officially registered. Nothing changes from here.';
- field.value='';
-});
+(() => {
+  const SUPABASE_URL = 'https://ndldpfinajzmvddgzivr.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_YA0lFImKc-hw4JOulQMV5w_aRtUFv7v';
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  let score = 0;
+  let currentUser = null;
+  const $ = id => document.getElementById(id);
+  const lines = ['Impressive. Nothing happened.','A historic lack of progress.','Your couch is proud.','The judges felt nothing.','You are not moving up in the world.'];
+  const safeText = value => String(value ?? '');
+  const playerName = () => $('player').value.trim().slice(0,24) || 'Anonymous Nothing';
+
+  async function ensureSession() {
+    const {data:{session}, error} = await client.auth.getSession();
+    if (error) throw error;
+    if (session) { currentUser = session.user; return currentUser; }
+    const {data, error: signInError} = await client.auth.signInAnonymously();
+    if (signInError) throw signInError;
+    currentUser = data.user;
+    return currentUser;
+  }
+
+  async function loadBoard() {
+    const {data, error} = await client.from('leaderboard').select('player,score,updated_at').order('score',{ascending:false}).order('updated_at',{ascending:true}).limit(10);
+    if (error) throw error;
+    const board = $('board'); board.replaceChildren();
+    if (!data.length) {
+      const row = document.createElement('tr'); const cell = document.createElement('td');
+      cell.colSpan=2; cell.textContent='Nobody has achieved anything yet. Be first.'; row.append(cell); board.append(row); return;
+    }
+    data.forEach((entry,index) => {
+      const row=document.createElement('tr'), name=document.createElement('td'), points=document.createElement('td');
+      name.textContent=(index+1)+'. '+entry.player; points.textContent=entry.score; row.append(name,points); board.append(row);
+    });
+  }
+
+  async function saveScore() {
+    await ensureSession();
+    const {error} = await client.from('leaderboard').upsert({
+      user_id: currentUser.id, player: playerName(), score: score, updated_at: new Date().toISOString()
+    }, {onConflict:'user_id'});
+    if (error) throw error;
+    await loadBoard();
+    $('result').textContent='Your score is now in the global void. Congratulations, probably.';
+  }
+
+  async function loadComments() {
+    const {data: comments, error} = await client.from('comments').select('id,player_name,body,created_at').order('created_at',{ascending:false}).limit(40);
+    if (error) throw error;
+    const {data: likes, error: likesError} = await client.from('comment_likes').select('comment_id,user_id');
+    if (likesError) throw likesError;
+    const liked = new Set(likes.filter(x=>x.user_id===currentUser?.id).map(x=>x.comment_id));
+    const counts = new Map();
+    likes.forEach(x=>counts.set(x.comment_id,(counts.get(x.comment_id)||0)+1));
+    const wrap=$('comments'); wrap.replaceChildren();
+    if (!comments.length) { const p=document.createElement('p'); p.className='note'; p.textContent='No comments. A beautiful silence.'; wrap.append(p); return; }
+    comments.forEach(item=>{
+      const div=document.createElement('div'); div.className='comment';
+      const heading=document.createElement('strong'); heading.textContent=item.player_name+' says:';
+      const body=document.createElement('p'); body.textContent=item.body;
+      const button=document.createElement('button'); button.className='like';
+      button.textContent=(liked.has(item.id)?'♥':'♡')+' '+(counts.get(item.id)||0)+' NOTHING LIKES';
+      button.setAttribute('aria-pressed',liked.has(item.id)?'true':'false');
+      button.addEventListener('click',()=>toggleLike(item.id,liked.has(item.id),button));
+      div.append(heading,body,button); wrap.append(div);
+    });
+  }
+
+  async function toggleLike(commentId, isLiked, button) {
+    button.disabled=true;
+    try {
+      await ensureSession();
+      let result;
+      if (isLiked) result=await client.from('comment_likes').delete().eq('comment_id',commentId).eq('user_id',currentUser.id);
+      else result=await client.from('comment_likes').insert({comment_id:commentId,user_id:currentUser.id});
+      if (result.error) throw result.error;
+      await loadComments();
+    } catch(e) { $('commentStatus').textContent='Like failed: '+e.message; button.disabled=false; }
+  }
+
+  $('nothingBtn').addEventListener('click', async()=>{
+    score++; $('score').textContent=score;
+    $('feedback').textContent=lines[Math.floor(Math.random()*lines.length)];
+    try { await saveScore(); } catch(e) { $('result').textContent='Score not synced: '+e.message; }
+  });
+
+  $('enterBtn').addEventListener('click', async()=>{
+    $('result').textContent='Submitting your very important nothing…';
+    try { await saveScore(); } catch(e) { $('result').textContent='Could not register: '+e.message; }
+  });
+
+  $('postComment').addEventListener('click', async()=>{
+    const body=$('commentInput').value.trim();
+    if (!body) { $('commentStatus').textContent='Please type absolutely anything first.'; return; }
+    $('postComment').disabled=true; $('commentStatus').textContent='Posting your nothing…';
+    try {
+      await ensureSession();
+      const {error}=await client.from('comments').insert({user_id:currentUser.id,player_name:playerName(),body});
+      if (error) throw error;
+      $('commentInput').value=''; $('commentStatus').textContent='Comment posted. The world remains unchanged.';
+      await loadComments();
+    } catch(e) { $('commentStatus').textContent='Could not post: '+e.message; }
+    finally { $('postComment').disabled=false; }
+  });
+
+  $('shareBtn').addEventListener('click',async()=>{
+    const name=playerName();
+    const url=new URL(location.href); url.searchParams.set('score',score); url.searchParams.set('player',name);
+    const shareData={title:'World Championship of Nothing™',text:'I scored '+score+' nothing points. Think you can do less? Join the World Championship of Nothing!',url:url.toString()};
+    try {
+      if(navigator.share){await navigator.share(shareData);$('shareStatus').textContent='Your lack of achievement has been broadcast.';}
+      else {await navigator.clipboard.writeText(shareData.text+' '+shareData.url);$('shareStatus').textContent='Challenge link copied. Go spread the nothing.';}
+    } catch(e) { if(e.name!=='AbortError') $('shareStatus').textContent='Sharing failed. Copy the page URL to challenge a friend.'; }
+  });
+
+  async function start() {
+    try {
+      await ensureSession();
+      const params=new URLSearchParams(location.search);
+      const sharedName=params.get('player');
+      const sharedScore=Number(params.get('score'));
+      if(sharedName && !Number.isNaN(sharedScore) && sharedScore>=0) {
+        $('feedback').textContent='Challenge from '+sharedName+': '+sharedScore+' nothing points. Beat that nothing.';
+      }
+      await Promise.all([loadBoard(),loadComments()]);
+      $('result').textContent='Connected. Your browser has joined the global void.';
+    } catch(e) {
+      $('result').textContent='Connection issue: '+e.message+'. Check Supabase settings and database setup.';
+      $('comments').textContent='Comments could not load: '+e.message;
+      $('board').textContent='Leaderboard could not load.';
+    }
+  }
+  start();
+})();
 </script>
 </body></html>
