@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffef00">
 <title>World Championship of Nothing™</title>
-<meta name="description" content="Compete globally to achieve absolutely nothing. No skills. No effort. No point.">
+<meta name="description" content="Compete globally to achieve absolutely nothing. No skills. No effort. No point."><meta property="og:title" content="World Championship of Nothing™"><meta property="og:description" content="I achieved absolutely nothing. Can you beat my score?"><meta property="og:type" content="website"><meta property="og:url" content="https://msatvik38-hash.github.io/the-nothing-awards/world-championship-of-nothing/">
 <style>
 :root{--yellow:#ffef00;--pink:#ff4fa3;--blue:#3b4dff;--ink:#171717;--paper:#fffdf4}
 *{box-sizing:border-box}body{margin:0;background:var(--yellow);color:var(--ink);font-family:Impact,'Arial Black',system-ui,sans-serif}
@@ -42,7 +42,7 @@ footer{font:900 11px Arial,sans-serif;text-align:center;padding:24px;border-top:
 <div class="big" id="score">0</div>
 <p style="font:900 13px Arial,sans-serif;text-align:center">POINTS EARNED BY DOING NOTHING</p>
 <button id="nothingBtn" style="width:100%">I DID NOTHING</button>
-<p class="note" id="feedback" aria-live="polite">Your effort has been noticed. Unfortunately.</p>
+<p class="note" id="feedback" aria-live="polite">Your effort has been noticed. Unfortunately.</p><button id="shareBtn" style="width:100%;margin-top:14px;background:var(--blue);color:white">SHARE MY NOTHING SCORE ↗</button><p class="note" id="shareStatus" aria-live="polite">Challenge your friends to do even less.</p>
 <div class="notice">WARNING: PARTICIPATION MAY RESULT IN ABSOLUTELY NO BENEFITS.</div>
 </section>
 <section class="panel">
@@ -66,11 +66,18 @@ footer{font:900 11px Arial,sans-serif;text-align:center;padding:24px;border-top:
 <script>
 let score=0;
 const scoreEl=document.getElementById('score');
-const feedback=document.getElementById('feedback');
+const feedback=document.getElementById('feedback');\nconst shareStatus=document.getElementById('shareStatus');
 const lines=['Impressive. Nothing happened.','A historic lack of progress.','Your couch is proud.','The judges felt nothing.','You are not moving up in the world.'];
 document.getElementById('nothingBtn').addEventListener('click',()=>{
  score++; scoreEl.textContent=score;
  feedback.textContent=lines[Math.floor(Math.random()*lines.length)];
+});
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+ const name=document.getElementById('player').value.trim()||'A professional nothing-doer';
+ const url=new URL(location.href); url.searchParams.set('score',score); url.searchParams.set('player',name);
+ const shareData={title:'World Championship of Nothing™',text:'I scored '+score+' nothing points. Think you can do less? Join the World Championship of Nothing!',url:url.toString()};
+ try { if(navigator.share){await navigator.share(shareData);shareStatus.textContent='Your lack of achievement has been broadcast.';} else {await navigator.clipboard.writeText(shareData.text+' '+shareData.url);shareStatus.textContent='Challenge link copied. Go spread the nothing.';} }
+ catch(e){ if(e.name!=='AbortError'){try{await navigator.clipboard.writeText(shareData.text+' '+shareData.url);shareStatus.textContent='Challenge link copied.';}catch(_){shareStatus.textContent='Copy this page URL to challenge a friend.';}} }
 });
 document.getElementById('enterBtn').addEventListener('click',()=>{
  const field=document.getElementById('player');
